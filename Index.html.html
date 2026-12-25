@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Espace Étudiant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f5f6fb;--card:#fff;--txt:#1d2238;--mut:#667;--acc:#4f46e5;--line:#dde0ee}
+@media (prefers-color-scheme:dark){:root{--bg:#12142a;--card:#1c1f3b;--txt:#eef;--mut:#aab;--acc:#8b85ff;--line:#333761}}
+body{margin:0;background:#eef1f6;color:var(--txt);font:16px/1.5 system-ui,sans-serif;padding-bottom:110px}
+main,header{max-width:640px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+input,textarea,button{font:inherit;box-sizing:border-box;border-radius:10px;border:1px solid var(--line);padding:10px;background:var(--card);color:var(--txt)}
+input,textarea{width:100%;margin:4px 0 12px}
+button{cursor:pointer}
+button.on,button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.bar{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:640px;margin:auto;display:flex;background:#fff;border-radius:22px;box-shadow:0 2px 14px #0003}
+.bar button{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:#5b6b7f;font-weight:500;font-size:14px;padding:14px 4px 10px}
+.bar button.on{background:none;color:#0d2b5c;font-weight:700}
+.bar svg{width:34px;height:34px;fill:currentColor}
+#badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:26px;line-height:26px;border-radius:13px;background:#1e6fc4;color:#fff;font-weight:600}
+#badge[hidden]{display:none}
+.sem{font-weight:700;letter-spacing:1px;color:var(--mut);margin-bottom:12px}
+.ue{background:var(--card);border-radius:28px;margin-bottom:20px;overflow:hidden;box-shadow:0 2px 10px #0001}
+.uh,.th,.ec{padding:16px 22px;border-bottom:1px solid var(--line)}
+.uh h3{margin:0 0 10px}
+.th{font-weight:600;font-size:14px;color:var(--mut)}
+.ec{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.ec:last-child{border:0}
+.row{padding:14px 22px;border-bottom:1px solid var(--line);font-size:18px;overflow-wrap:anywhere}
+.row:last-child{border:0}
+.rat{background:#fffdf5;color:#18212f;border:1px solid #f3c9a3;border-left:6px solid #f26a1b;border-radius:20px;padding:18px;margin-bottom:20px}
+.rat h3{margin:0 0 8px}.rat p{color:#4d586b}
+.rc{background:#fff;border:1px solid #eee3da;border-radius:22px;overflow:hidden;margin-top:12px}
+.rh{background:#fff4ec;padding:16px 18px}.nb{display:table;margin-top:10px;background:#fddcc6;color:#8a3d0c;font-weight:700;border-radius:12px;padding:4px 12px}
+.rl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-top:1px solid #eee3da}
+.bad{flex:none;background:#fde8e8;color:#9b1c1c;font-weight:700;border-radius:20px;padding:6px 16px}
+.uh.top{display:flex;gap:10px;align-items:center}.uh.top>div:first-child{flex:1;min-width:0}
+.moy{text-align:right;font-size:13px;color:var(--mut)}.moy b{display:block;font-size:20px;color:var(--txt)}
+.fold{border:0;background:none;padding:4px;font-size:22px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 62px 62px;gap:8px;align-items:center}
+.valbox{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;padding:8px 2px;background:var(--card);color:var(--txt);font-weight:500;text-align:center}
+.entete{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;color:#18212f;border-radius:20px;padding:12px 18px;margin-bottom:14px}
+.entete h2{margin:0;font-size:22px;line-height:1.3}
+.entete .avatar.mini{width:56px;height:56px;margin:0;border-width:4px;font-size:22px;flex:none}
+.avatar{width:110px;height:110px;margin:8px auto 20px;border-radius:50%;background:#1b3a6b;border:6px solid #a9b7c9;display:flex;align-items:center;justify-content:center;color:#fff;font-size:44px;font-weight:700}
+.code{color:var(--mut);font-size:14px}
+.pill{display:inline-block;margin-right:12px;padding:5px 16px;border-radius:20px;font-size:13px;font-weight:700;background:#e6f4ea;color:#1e6b35}
+.pill.wait{background:#eceef3;color:#566}
+.pill.ko{background:#fde8e8;color:#a11}
+@media (prefers-color-scheme:dark){body{background:#12142a}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="profil">
+<h2>Mon Profil</h2>
+<div class="avatar" aria-hidden="true">R</div>
+<div class="sem">ANNÉE UNIVERSITAIRE 2025-2026</div>
+<article class="ue">
+<div class="uh"><h3>RAZANAKOTO MAMITAHIANA EDDY</h3><span class="pill">L2</span><span class="code">N° 151136</span></div>
+<div class="th">INFORMATIONS PERSONNELLES</div>
+<div class="row">30/08/2005 à Avaradoha<div class="code">Date et lieu de naissance</div></div>
+<div class="row">III H 93 N TER Antehiroka<div class="code">Adresse</div></div>
+<div class="row">151136<div class="code">Numéro unique</div></div>
+</article>
+<article class="ue">
+<div class="uh"><h3>Formation</h3><span class="pill">LICENCE 2</span><span class="code">Gestion</span></div>
+<div class="th">PARCOURS UNIVERSITAIRE</div>
+<div class="row">Sciences de la Société<div class="code">Domaine</div></div>
+<div class="row">Licence 2 (L2)<div class="code">Niveau</div></div>
+<div class="row">Gestion<div class="code">Mention</div></div>
+<div class="row">—<div class="code">Parcours</div></div>
+</article>
+</section>
+<section id="notes" hidden>
+<div class="entete"><h2>Mes Résultats<br>d'Examens</h2><div class="avatar mini" aria-hidden="true">R</div></div>
+<div class="sem" id="total"></div>
+<div id="ues"></div>
+<article class="ue">
+<div class="uh"><h3>Résultat annuel</h3></div>
+<div class="row">Moyenne générale : <b id="mg">…</b></div>
+<div class="row">Crédits capitalisés : <b id="cap">0 / 60</b></div>
+<div class="row">Mention : <b>—</b></div>
+<div class="row">Décision du jury : <b>AJOURNÉ ET AUTORISÉ À LA SESSION DE RATTRAPAGE</b></div>
+</article>
+<article class="rat">
+<h3>⚠️ Session de rattrapage</h3>
+<p>Dans une UE non validée, chaque EC noté sous 10 (ou non évalué) est à repasser. Une UE validée par compensation reste acquise : ses EC ne sont pas à repasser.</p>
+<div id="rat"></div>
+</article>
+</section>
+<section id="planning" hidden>
+<h2>Planning</h2>
+<form class="card" id="fp">
+<label>Activité (cours, examen…)<input id="pt" required maxlength="60"></label>
+<label>Date et heure<input id="pd" type="datetime-local" required></label>
+<button class="main">Ajouter au planning</button>
+</form>
+<div class="card" id="lp"></div>
+</section>
+</main>
+<nav class="bar">
+<button id="t-profil" class="on"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 4a3 3 0 110 6 3 3 0 010-6zm0 14c-2.500 0-4.700-1.300-6-3.200 0-2 4-3.100 6-3.100s6 1.100 6 3.100c-1.300 1.900-3.500 3.200-6 3.200z"/></svg>Profil</button>
+<button id="t-notes"><svg viewBox="0 0 24 24"><path d="M3 3h18v2.600H3zM3 8h18v2.600H3zM3 13h11v2.600H3zM3 18h9v2.600H3zM13.500 17.800l1.600-1.600 1.700 1.700 3.600-3.600 1.600 1.600-5.200 5.200z"/></svg>Résultats</button>
+<button id="t-planning"><span id="badge" hidden></span><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm0 16H5V9h14zM7 11h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm-8 4h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg>Planning</button>
+</nav>
+<script>
+const $=i=>document.getElementById(i);
+let d={p:{},n:[],a:[]};
+try{d=Object.assign(d,JSON.parse(localStorage.getItem('espace'))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem('espace',JSON.stringify(d))}catch(e){}};
+const UE=[
+['Fondamentaux de gestion','L2_G_UE3.1',[['Comptabilité II','EC01'],['Marketing','EC02']]],
+["Outils d'analyse statistique et financière",'L2_G_UE3.2',[['Méthodes Quantitatives de Gestion II','EC03'],['Analyse financière','EC04'],['Techniques Bancaires','EC05']]],
+['Langue des affaires','L2_G_UE4.1',[['Anglais','EC01'],['Français','EC02']]],
+['Outils juridiques et fiscaux','L2_G_UE4.2',[['Fiscalité','EC01'],['Droit des affaires','EC09']]],
+['Économie et logistique','L2_G_UE4.3',[['Macro-économie','EC01'],['Logistique','EC02']]]];
+const CREDITS={'L2_G_UE3.1EC01':6,'L2_G_UE3.1EC02':6,'L2_G_UE3.2EC03':6,'L2_G_UE3.2EC04':6,'L2_G_UE3.2EC05':6,'L2_G_UE4.1EC01':5,'L2_G_UE4.1EC02':5,'L2_G_UE4.2EC01':5,'L2_G_UE4.2EC09':5,'L2_G_UE4.3EC01':5,'L2_G_UE4.3EC02':5};
+const NOTES={'L2_G_UE3.1EC01':11,'L2_G_UE3.1EC02':16,'L2_G_UE3.2EC03':12,'L2_G_UE3.2EC04':13,'L2_G_UE3.2EC05':11,'L2_G_UE4.1EC01':15,'L2_G_UE4.1EC02':11,'L2_G_UE4.2EC01':16,'L2_G_UE4.2EC09':3,'L2_G_UE4.3EC01':14,'L2_G_UE4.3EC02':15};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const tot=()=>{let an=0;
+ for(const n of [3,4]){let c=0;
+  for(const [,code,ecs] of UE)if(code.includes('UE'+n+'.'))for(const [,ec] of ecs){const k=+CREDITS[code+ec];if(k>0)c+=k}
+  an+=c;const h=$('s'+n);if(h)h.textContent='SEMESTRE '+n+' · '+c+' / 30 crédits'}
+ $('total').textContent='TOTAL ANNUEL : '+an+' / 60 crédits';
+ let S=0,C=0,cap=0,full=true;
+ for(const [,code,ecs] of UE){let s=0,c=0,ok=ecs.length>0;
+  for(const [,ec] of ecs){const n=NOTES[code+ec],k=+CREDITS[code+ec];if(n===undefined||+n<0||+n>20||!(k>0))ok=false;else{s+=n*k;c+=k}}
+  S+=s;C+=c;if(!ok)full=false;else if(s/c>=10)cap+=c}
+ $('mg').textContent=full&&C?(S/C).toFixed(2).replace('.',',')+' / 20':'…';
+ $('cap').textContent=cap+' / 60';
+ const box=$('rat');box.textContent='';
+ for(const [titre,code,ecs] of UE){
+  const L=ecs.map(([nom,ec])=>({nom,ec,n:NOTES[code+ec],k:+CREDITS[code+ec]||0}));
+  if(!L.some(x=>x.n!==undefined))continue;
+  if(L.every(x=>x.n!==undefined&&x.k>0)&&L.reduce((t,x)=>t+x.n*x.k,0)/L.reduce((t,x)=>t+x.k,0)>=10)continue;
+  const low=L.filter(x=>x.n!==undefined&&+x.n<10);if(!low.length)continue;
+  const card=el('div','rc'),head=el('div','rh');
+  head.append(el('b','',code+' — '+titre.toUpperCase()),el('div','nb',low.length+' EC'));card.append(head);
+  for(const x of low){const r=el('div','rl'),g=el('div');g.append(el('b','',x.nom),el('div','code',code+'_'+x.ec));
+   r.append(g,el('span','bad',(+x.n).toFixed(2).replace('.',',')+' / 20'));card.append(r)}
+  box.append(card)}
+ if(!box.firstChild)box.textContent='Aucun EC noté sous 10 à afficher.'};
+for(const [titre,code,ecs] of UE){
+ if(code.endsWith('3.1')){const h=el('div','sem');h.id='s3';$('ues').append(h)}
+ if(code.endsWith('4.1')){const h=el('div','sem');h.id='s4';$('ues').append(h)}
+ const card=el('div','ue'),head=el('div','uh top'),left=el('div'),right=el('div','moy'),pill=el('span','pill'),line=el('div'),val=el('b'),cr=el('div'),fold=el('button','fold','⌃'),body=el('div');
+ line.append(pill,el('span','code',code));left.append(el('h3','',titre),line);
+ right.append(el('div','','Moyenne'),val,cr);head.append(left,right,fold);
+ const th=el('div','th grid');th.append(el('span','','ÉLÉMENT'),el('span','','CRÉDIT'),el('span','','NOTE /20'));
+ body.append(th);card.append(head,body);
+ fold.type='button';fold.setAttribute('aria-label','Afficher ou masquer');fold.onclick=()=>{body.hidden=!body.hidden;fold.textContent=body.hidden?'⌄':'⌃'};
+ let s=0,c=0,ok=ecs.length>0;
+ for(const [,ec] of ecs){const n=NOTES[code+ec],k=CREDITS[code+ec];
+  if(n===undefined||+n<0||+n>20||!(+k>0))ok=false;else s+=n*k;
+  if(+k>0)c+=+k}
+ const m=ok?s/c:null;val.textContent=ok?m.toFixed(2).replace('.',','):'…';cr.textContent=(c||'…')+' crédits';
+ pill.textContent=!ok?'À COMPLÉTER':m>=10?'VALIDÉ':'NON VALIDÉ';pill.className='pill'+(!ok?' wait':m>=10?'':' ko');
+ for(const [nom,ec] of ecs){
+  const r=el('div','ec grid'),g=el('div');
+  g.append(el('div','',nom),el('div','code',code+'_'+ec));
+  r.append(g,el('div','valbox',CREDITS[code+ec]),el('div','valbox',NOTES[code+ec]));
+  body.append(r)}
+ $('ues').append(card)}
+tot();
+function plan(){
+ d.a=d.a||[];const box=$('lp');box.textContent=d.a.length?'':'Rien de prévu pour le moment.';
+ d.a.sort((x,y)=>x.d.localeCompare(y.d)).forEach((x,i)=>{
+  const r=document.createElement('p'),b=document.createElement('button');
+  r.textContent=new Date(x.d).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'})+' : '+x.t+' ';
+  b.textContent='Supprimer';b.onclick=()=>{d.a.splice(i,1);save();plan()};
+  r.append(b);box.append(r)});
+ $('badge').textContent=d.a.length;$('badge').hidden=!d.a.length;
+}
+$('fp').onsubmit=e=>{e.preventDefault();d.a.push({t:$('pt').value,d:$('pd').value});save();plan();$('fp').reset()};
+plan();
+for(const t of ['profil','notes','planning'])$('t-'+t).onclick=()=>{for(const u of ['profil','notes','planning']){$(u).hidden=u!==t;$('t-'+u).classList.toggle('on',u===t)}};
+</script>
+</body>
+</html>
